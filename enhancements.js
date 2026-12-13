@@ -1,0 +1,21 @@
+'use strict';
+// Pure rules: no hidden hole cards or deck ordering are exposed to the client.
+function eligibleSeats(t){
+ const all=t.p.map((p,j)=>p&&!p.sitout&&!p.leave&&p.stack>0?j:-1).filter(j=>j>=0), ready=all.filter(j=>!t.p[j].waitBB);
+ if(all.length<2)return ready;
+ const next=(j,a)=>{for(let k=1;k<=t.p.length;k++){const i=(j+k+t.p.length)%t.p.length;if(a.includes(i))return i}return -1};
+ const big=a=>{const d=next(t.dealer,a),s=a.length===2?d:next(d,a);return next(s,a)};
+ if(ready.length===0)return all;
+ for(let k=1;k<=t.p.length;k++){let j=(t.dealer+k+t.p.length)%t.p.length;if(!all.includes(j)||ready.includes(j))continue;const trial=[...ready,j];if(trial.length>=2&&big(trial)===j)return trial;}
+ return ready.length<2?all.slice(0,2):ready;
+}
+function rabbitBoard(t){if(t.phase!=='end'||t.showdown||!Array.isArray(t.deck)||t.board.length>=5)return [];const deck=t.deck.slice(),board=[];let count=t.board.length;while(count<5){deck.pop();let k=count===0?3:1;while(k--){let c=deck.pop();if(!c)return [];board.push(c);count++}}return board;}
+function livePots(t){const ps=t.p,levels=[...new Set(ps.filter(Boolean).map(p=>p.total).filter(Boolean))].sort((a,b)=>a-b);let prev=0;const out=[];for(const level of levels){const contributors=ps.filter(p=>p&&p.total>=level),amount=(level-prev)*contributors.length;prev=level;if(contributors.length>1)out.push({amount});}return out;}
+function tournamentInfo(db,t,user){const players=db.rooms.filter(r=>r.tournament===t.id&&r.phase!=='closed').flatMap(r=>r.p.filter(p=>p&&p.stack+p.total>0)).map(p=>({id:p.id,stack:p.stack+p.total}));const sum=players.reduce((n,p)=>n+p.stack,0),mine=players.find(p=>p.id===user);return {averageStack:players.length?Math.floor(sum/players.length):null,largestStack:players.length?Math.max(...players.map(p=>p.stack)):null,rank:mine?1+players.filter(p=>p.stack>mine.stack).length:null,nextBB:t.levels?t.levels[t.level+1]?.bb??null:t.nextLevel!=null?Math.min(100000000,t.bb*2):null,prizePool:t.pool||0};}
+function autoTopup(t,users,ledger){if(t.kind!=='cash'||t.phase!=='waiting'||t.maintenance||t.closing)return false;let changed=false;for(const p of t.p){if(!p||p.leave||p.sitout||!Number.isSafeInteger(p.autoTopup)||p.autoTopup<=0)continue;const target=Math.min(p.autoTopup,t.maxBuy||2000),n=target-p.stack,u=users[p.id];if(n>0&&u&&u.wallet>=n&&!u.suspended){ledger(u,-n,'自動補碼');p.stack+=n;changed=true}}return changed;}
+module.exports={eligibleSeats,rabbitBoard,livePots,tournamentInfo,autoTopup};
+// Public-information-only equity. Excludes folded cards (unknown to viewers).
+// Monte Carlo estimate for multi-card runouts; exact for one remaining board card.
+const equityCache=new WeakMap();
+function publicEquity(t,E){if(!t.allInRevealed||!['allin','street','show'].includes(t.phase)||!['holdem','shortdeck','aof'].includes(t.variant))return null;const seats=t.p.map((p,j)=>p&&!p.fold&&p.cards.length===2?j:-1).filter(j=>j>=0);if(seats.length<2)return null;const key=t.hand+':'+t.board.length,cached=equityCache.get(t);if(cached?.key===key)return cached.value;const used=new Set([...t.board,...seats.flatMap(j=>t.p[j].cards)].map(c=>c.r+c.s)),pool=[];for(let r=t.variant==='shortdeck'?6:2;r<=14;r++)for(const s of ['s','h','c','d'])if(!used.has(r+s))pool.push({r,s});const missing=5-t.board.length;if(pool.length<missing)return null;let sums=Object.fromEntries(seats.map(j=>[j,0])),samples=0;const compare=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};function evaluate(extra){const board=[...t.board,...extra],values=seats.map(j=>({j,rank:E.evalVariant(t.p[j].cards,board,t.variant).rank}));let best=values.reduce((a,b)=>compare(a.rank,b.rank)>0?a:b).rank,w=values.filter(x=>compare(x.rank,best)===0);for(const x of w)sums[x.j]+=1/w.length;samples++}if(missing===0)evaluate([]);else if(missing===1)for(const c of pool)evaluate([c]);else{const crypto=require('node:crypto');for(let n=0;n<240;n++){const a=pool.slice();for(let i=0;i<missing;i++){const j=crypto.randomInt(i,a.length);[a[i],a[j]]=[a[j],a[i]]}evaluate(a.slice(0,missing))}}const value={samples,estimated:missing>1,percent:Object.fromEntries(seats.map(j=>[j,Math.round(sums[j]*1000/samples)/10]))};equityCache.set(t,{key,value});return value;}
+module.exports.publicEquity=publicEquity;

@@ -1,12 +1,12 @@
 {
   "name": "27-poker",
-  "version": "0.9.16",
+  "version": "0.9.18",
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "build": "node --check server.js && node --check engine.js && node --check storage.js && node --check public/app.js && node --check public/admin.js && node --check tournament.js && node --check social.js && node --check public/sw.js && node --check analytics.js && node --check connections.js",
+    "build": "node --check server.js && node --check engine.js && node --check storage.js && node --check public/app.js && node --check public/admin.js && node --check tournament.js && node --check social.js && node --check public/sw.js && node --check analytics.js && node --check connections.js && node --check enhancements.js",
     "db:migrate": "node storage.js",
-    "test": "node tests/storage-bootstrap.test.js && node tests/connections.test.js && node tests/variants.test.js && node tests/rules-fixed.test.js && node test.js && node tests/tournament.test.js && node tests/tournament-config.test.js && node tests/platform.test.js && node tests/sng-http.test.js && node tests/social.test.js && node tests/expanded.test.js && node tests/admin-roles.test.js && node tests/aof.test.js && node tests/omaha-expanded.test.js && node tests/ops-expanded.test.js && node tests/ops-http.test.js && node tests/reveal-http.test.js && node tests/allin-http.test.js && node tests/preaction.test.js && node tests/preaction-http.test.js && node tests/hud.test.js && node tests/hud-http.test.js",
+    "test": "node tests/storage-bootstrap.test.js && node tests/connections.test.js && node tests/variants.test.js && node tests/rules-fixed.test.js && node test.js && node tests/tournament.test.js && node tests/tournament-config.test.js && node tests/platform.test.js && node tests/sng-http.test.js && node tests/social.test.js && node tests/expanded.test.js && node tests/admin-roles.test.js && node tests/aof.test.js && node tests/omaha-expanded.test.js && node tests/ops-expanded.test.js && node tests/ops-http.test.js && node tests/reveal-http.test.js && node tests/allin-http.test.js && node tests/preaction.test.js && node tests/preaction-http.test.js && node tests/hud.test.js && node tests/hud-http.test.js && node tests/enhancements.test.js && node tests/enhancements-http.test.js",
     "test:integration": "node tests/production-integration.test.js"
   },
   "engines": {

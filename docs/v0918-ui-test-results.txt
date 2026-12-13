@@ -1,0 +1,5 @@
+PASS 1440x900: tap avatar, 4 HUD metrics, bounded panel, preserved note draft, close
+PASS 390x844: tap avatar, 4 HUD metrics, bounded panel, preserved note draft, close
+PASS 375x667: tap avatar, 4 HUD metrics, bounded panel, preserved note draft, close
+PASS 844x390: tap avatar, 4 HUD metrics, bounded panel, preserved note draft, close
+PASS 1280x720: tap avatar, 4 HUD metrics, bounded panel, preserved note draft, close
