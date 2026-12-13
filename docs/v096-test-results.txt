@@ -1,0 +1,13 @@
+V0.9.6 verification
+PASS npm run build
+PASS storage-bootstrap: actual storage.open code against strict mock SQL client; four initial keys and kinds; legacy state; restart; transaction rollback/retry; collision checks
+PASS connections.test.js
+PASS variants.test.js (1200)
+PASS rules-fixed.test.js
+PASS test.js (10000 random hands, local HTTP and persistence, entry credits vs chips)
+PASS omaha-expanded.test.js (600 and automatic time bank)
+PASS tournament.test.js (900)
+PASS tournament-config.test.js
+PASS aof.test.js (600)
+PASS ops-expanded.test.js
+Not run in this revision: remaining HTTP regression tests, real PostgreSQL/Redis/WebSocket integration, browser/production load tests. No live database accessed or modified.

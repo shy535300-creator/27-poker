@@ -85,3 +85,11 @@ GitHub Actions 已設定臨時 PostgreSQL、Redis 及 Chromium 瀏覽器驗收�
 - PostgreSQL 初始化與 Redis 啟動錯誤分別顯示，連線 URL 不應出現在診斷訊息。Redis 重試設上限。
 - 本機 build、連線設定單元測試通過。全套 npm test 執行至最後一個 HTTP 測試時逾時；該 HTTP 測試獨立重跑通過。Redis 重試微調後重新執行 build 與連線設定單元測試通過。詳見 docs/v095-test-results.txt、docs/v095-ops-retry.txt。
 - 未安裝正式外部依賴、未驗證 Render 真實 TLS 握手、PostgreSQL／Redis/WSS 及瀏覽器實機。此版為部署修正候選版，不是 V1.0，也沒有完成其餘尚缺的產品功能。
+
+## V0.9.6 PostgreSQL 初次啟動修復
+
+- 修復 `poker_tables.id` NOT NULL 錯誤：預設牌桌的 key (`public-1` 到 `public-4`) 及 kind 現在於首次 SQL 儲存前初始化；舊快照也先檢查並補齊缺少的預設牌桌欄位，已有 key 保留。
+- SQL 交易提交成功後才更新記憶體寫入快取，避免回滾時誤判資料已寫入。
+- 保留 0.9.5 的 TLS 修正、資料表及原有資料；不需刪除資料庫，不需執行破壞性 SQL。
+- `npm run build`、`node tests/storage-bootstrap.test.js` 與主要牌局/賽事回歸已通過。新增測試為嚴格模擬 SQL Client，不等同真實 PostgreSQL；正式 PostgreSQL、Redis、WebSocket 及瀏覽器仍待驗證。
+- 此為部署修正版，並非原始 30 項規格全部完成的 V1.0。
