@@ -1,1 +1,20 @@
-{"name":"27-poker","version":"0.8.0","private":true,"scripts":{"start":"node server.js","build":"node --check server.js && node --check engine.js && node --check storage.js && node --check public/app.js && node --check public/admin.js","db:migrate":"node storage.js","test":"node test.js"},"engines":{"node":">=22"},"dependencies":{"pg":"^8.13.1","redis":"^4.7.0","ws":"^8.18.3"}}
+{
+  "name": "27-poker",
+  "version": "0.9.1",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "build": "node --check server.js && node --check engine.js && node --check storage.js && node --check public/app.js && node --check public/admin.js && node --check tournament.js && node --check social.js && node --check public/sw.js",
+    "db:migrate": "node storage.js",
+    "test": "node tests/variants.test.js && node tests/rules-fixed.test.js && node test.js && node tests/tournament.test.js && node tests/tournament-config.test.js && node tests/platform.test.js && node tests/sng-http.test.js && node tests/social.test.js",
+    "test:integration": "node tests/production-integration.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "pg": "8.13.1",
+    "redis": "4.7.0",
+    "ws": "8.18.3"
+  }
+}

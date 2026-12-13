@@ -1,0 +1,33 @@
+# Reference blueprint only. Existing service owners should use the dashboard and README.
+services:
+  - type: web
+    name: 27-poker
+    runtime: node
+    region: singapore
+    plan: free
+    branch: main
+    buildCommand: npm install --no-audit --no-fund && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '24'
+      - key: SECURE_COOKIE
+        value: '1'
+      - key: WELCOME_CREDITS
+        value: '0'
+      - key: APP_ORIGIN
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false

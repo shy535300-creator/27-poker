@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),E=require('./engine'),{spawn}=require
 const c=(r,s)=>({r,s});let board=[c(8,'c'),c(14,'h'),c(2,'c'),c(13,'s'),c(3,'c')];assert.equal(E.label(E.evalHand([...board,c(4,'c'),c(13,'d')]).rank),'一對 K');assert.equal(E.label(E.evalHand([...board,c(8,'h'),c(2,'s')]).rank),'兩對 8、2');
 for(let k=0;k<10000;k++){let t=E.room('test'),sum=0;for(let i=0;i<2+k%5;i++){let n=25+(i+1)*60;t.p[i]=E.player('p'+i,'p'+i,n);sum+=n}let now=1;E.start(t,now);for(let steps=0;steps<180&&t.phase!=='end';steps++){now=Math.max(now+1,t.due||0);if(t.phase==='play'){let j=t.actor,p=t.p[j],need=t.current-p.bet;let a=Math.random()<.1&&need?'fold':Math.random()<.25&&E.canRaise(t,p)?'all':'call';assert(E.action(t,j,a,0,now))}else E.tick(t,now);assert.equal(t.p.filter(Boolean).reduce((a,p)=>a+p.stack+p.total,0),sum)}assert.equal(t.phase,'end');assert.equal(t.p.filter(Boolean).reduce((a,p)=>a+p.stack,0),sum)}
 console.log('PASS: 10,000 隨機多人牌局、籌碼守恆、牌型判定');
-const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'p27-test-')),env={...process.env,PORT:'18731',POKER_DATA:path.join(tmp,'db.json'),ADMIN_PASSWORD:'test-password-2026',WELCOME_CREDITS:'0'};let proc;
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'p27-test-')),env={...process.env,NODE_ENV:'development',PORT:'18731',POKER_DATA:path.join(tmp,'db.json'),ADMIN_PASSWORD:'test-password-2026',WELCOME_CREDITS:'0'};delete env.DATABASE_URL;delete env.REDIS_URL;delete env.SECURE_COOKIE;let proc;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));const base='http://127.0.0.1:18731';
 function launch(){proc=spawn(process.execPath,['server.js'],{cwd:__dirname,env,stdio:'inherit'});return sleep(350)}
 async function stop(){if(proc&&!proc.killed){proc.kill();await new Promise(r=>proc.once('exit',r))}}
