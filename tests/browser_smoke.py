@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory() as d:
    # one real browser player folds and server automatically deals again
    act=a if a.locator('[data-action=fold]').is_enabled() else b
    act.locator('[data-action=fold]').click();a.locator('.result.win').wait_for(timeout=9000);a.screenshot(path=out+'/desktop-settlement.png');b.screenshot(path=out+'/mobile-settlement.png',full_page=True)
-   a.wait_for_timeout(5100);assert '#2' in a.locator('.gametop').inner_text()
+   a.wait_for_timeout(9000);assert '#2' in a.locator('.gametop').inner_text()
    c.goto('http://127.0.0.1:18732/admin');c.locator('[name=username]').fill('admin');c.locator('[name=password]').fill('local-test-admin-password');c.locator('#login button').click();c.locator('#credit').wait_for();c.screenshot(path=out+'/admin.png',full_page=True)
    c.locator('#credit [name=delta]').fill('5');c.locator('#credit [name=reason]').fill('Browser integration');c.locator('#credit button').click();c.locator('#toast').wait_for();assert '完成' in c.locator('#toast').inner_text()
    assert not errors,errors

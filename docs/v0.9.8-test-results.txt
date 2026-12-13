@@ -1,0 +1,16 @@
+V0.9.8 focused regression results
+PASS npm run build (syntax)
+PASS fixed hand evaluation, side pots, short all-in reopening
+PASS 1,200 Omaha and Short Deck randomized hands
+PASS 600 PLO5/PLO6/Hi-Lo randomized hands and split pot rules
+PASS 600 AoF randomized hands
+PASS 10,000 randomized hands, two-account local JSON persistence, MTT wallet separation
+PASS automatic time bank
+PASS SQL contract mock: initial room keys, rollback retry and restart identity
+PASS TLS connection configuration offline unit tests
+PASS local HTTP: reveal ownership, single/all, history visibility, next hand reset
+PASS local HTTP: preflop all-in reveals hole cards before flop, then turn/river and settlement
+PASS local HTTP: table limits, safe close/refunds, ledger RBAC, delayed watch
+PASS Chromium isolated DOM: 1440x900, 390x844, stable stage/cards/slider/chat, draft preservation, visible own wager, board progression, stale snapshot rejection
+BLOCKED actual HTTP browser navigation: ERR_BLOCKED_BY_ADMINISTRATOR
+NOT RUN production PostgreSQL/Redis/WSS, real device network, load/FPS tests, full V1.0 feature acceptance

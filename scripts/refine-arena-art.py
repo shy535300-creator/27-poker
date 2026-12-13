@@ -1,0 +1,24 @@
+"""Original procedural surface textures; optional portrait crops from the earlier original concept board.
+Run from project root. Portrait board is not required at runtime."""
+from pathlib import Path
+from PIL import Image, ImageFilter, ImageOps
+import numpy as np
+import sys,base64
+root=Path(__file__).resolve().parents[1]/'public/assets'; tex=root/'tables'; rng=np.random.default_rng(2727)
+N=512;y,x=np.mgrid[:N,:N]; noise=rng.normal(0,1,(N,N));
+for name,base,pattern in [('felt-grain',(131,137,135),np.sin(x*np.pi/2)*1.8+np.cos(y*np.pi/2)*2.4),('brushed-metal',(119,121,126),np.repeat(rng.normal(0,4,(N,1)),N,axis=1)),('leather-grain',(105,107,113),np.sin(x*.75+y*.43)*2.8+np.cos(x*.44-y*.63)*2.5),('arena-floor',(103,105,112),np.sin(x*np.pi/3)*1.5*np.sin(y*np.pi/3)*1.5)]:
+ a=np.clip(np.array(base)[None,None,:]+(noise*4+pattern)[...,None],0,255).astype('uint8');Image.fromarray(a).save(tex/(name+'.webp'),quality=88)
+# use only the original concept portraits, not text, logos or surrounding interface.
+if len(sys.argv)>1:
+ src=Image.open(sys.argv[1]).convert('RGB');sx=src.width/1648;sy=src.height/928
+ # center on the face, inside the original circular frame and away from overlays
+ for i,(cx,cy,r) in enumerate([(408,151,37),(1237,152,37),(136,365,37),(1515,363,38),(394,630,36),(1174,589,39)],24):
+  box=tuple(round(v) for v in ((cx-r)*sx,(cy-r)*sy,(cx+r)*sx,(cy+r)*sy)); crop=src.crop(box).resize((160,160),Image.Resampling.LANCZOS);crop.save(root/'avatars'/f'{i}.webp',quality=94)
+# New physical-looking chip artwork, each denomination retains its existing color assignment.
+colors=['#c6384d','#258bb8','#229475','#7b53b4','#d4a742','#bfc7cf','#d96d35','#20252e']
+for i,c in enumerate(colors):
+ marks=''.join(f'<path d="M57 10H71L73 25H55Z" fill="#f2f2ed" transform="rotate({a} 64 48)"/>' for a in range(0,360,45))
+ edge=''.join(f'<path d="M{x} 63v8" stroke="#f1ede3" stroke-width="5" opacity=".85"/>' for x in (12,30,51,77,98,116))
+ (root/'chips'/f'{i}.svg').write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96"><defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="{c}"/><stop offset="1" stop-color="#11131b"/></linearGradient><radialGradient id="face" cx=".28" cy=".18" r=".92"><stop stop-color="#ffffff" stop-opacity=".27"/><stop offset=".6" stop-color="{c}"/><stop offset="1" stop-color="#0a0d14"/></radialGradient><linearGradient id="metal"><stop stop-color="#777d88"/><stop offset=".45" stop-color="#f4f5ef"/><stop offset="1" stop-color="#848d97"/></linearGradient></defs><ellipse cx="64" cy="77" rx="58" ry="13" fill="#000" opacity=".45"/><path d="M5 43V61a59 28 0 0 0 118 0V43" fill="url(#body)" stroke="#11131b"/>{edge}<ellipse cx="64" cy="43" rx="59" ry="32" fill="{c}" stroke="url(#metal)" stroke-width="2"/><g transform="translate(0 5) scale(1 .79)">{marks}</g><ellipse cx="64" cy="43" rx="41" ry="22" fill="url(#face)" stroke="#e3e4df" stroke-width="1.3"/><ellipse cx="64" cy="43" rx="32" ry="17" fill="#11161d" stroke="url(#metal)" stroke-width="1.6"/><text x="64" y="49" font-family="Arial,sans-serif" font-size="19" font-weight="900" font-style="italic" fill="#f7f8f8" text-anchor="middle">27</text><path d="M21 29Q64 4 106 29" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.7"/></svg>''')
+# Signature back: symmetric engraving, branded center emblem, fine border.
+(root/'backs'/'0.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 180"><defs><linearGradient id="steel" x2="1" y2="1"><stop stop-color="#f6f5f2"/><stop offset=".35" stop-color="#969da7"/><stop offset=".7" stop-color="#f6f5f2"/><stop offset="1" stop-color="#747e89"/></linearGradient><linearGradient id="black" x2="1" y2="1"><stop stop-color="#343a44"/><stop offset=".45" stop-color="#0b0d13"/><stop offset="1" stop-color="#292d36"/></linearGradient><pattern id="p" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M9 0L18 9 9 18 0 9Z" fill="none" stroke="#b6bbc3" stroke-opacity=".19" stroke-width=".7"/><circle cx="9" cy="9" r="1.1" fill="#df5262" opacity=".65"/></pattern></defs><rect x="1" y="1" width="128" height="178" rx="9" fill="url(#steel)"/><rect x="5" y="5" width="120" height="170" rx="6" fill="url(#black)"/><rect x="9" y="9" width="112" height="162" rx="4" fill="url(#p)" stroke="#d8495a" stroke-width="1.2"/><rect x="14" y="14" width="102" height="152" rx="3" fill="none" stroke="#acb1bc" stroke-opacity=".55"/><path d="M65 32L112 90 65 148 18 90Z" fill="url(#black)" stroke="url(#steel)" stroke-width="2"/><path d="M65 40L104 90 65 140 26 90Z" fill="none" stroke="#df5262"/><text x="65" y="104" text-anchor="middle" font-size="46" font-family="Arial" font-weight="900" font-style="italic" fill="#f5f6f7">2<tspan fill="#e14b5a">7</tspan></text><path d="M51 21H79M51 159H79" stroke="#d64a5a" stroke-width="2"/></svg>''')

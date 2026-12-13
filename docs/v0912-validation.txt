@@ -1,0 +1,9 @@
+PASS npm run build
+PASS tests/hud.test.js: actual action metrics, opportunity counts, unknown legacy data, table scope
+PASS tests/hud-http.test.js: three local test accounts, same-table authorization, private notes, no wallet/cards, completed-hand 3BET/fold-to-3BET
+PASS tests/preaction.test.js and tests/rules-fixed.test.js
+PASS node test.js: 10,000 random hands, two-account API, persistence, tournament fee/stack separation
+PASS tests/arena-visual.py: 5 viewport sizes on first execution (before final Escape key addition)
+PASS tests/hud-dom.py: 5 viewport sizes, avatar tap, 9 metrics, note draft, dismiss
+Second repeated arena-visual.py execution exceeded command timeout; not claimed as passed.
+Browser fixtures are synthetic. Production environment, actual devices, full regression and high-load performance not verified.

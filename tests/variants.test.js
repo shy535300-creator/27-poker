@@ -6,7 +6,7 @@ assert.deepEqual(E.evalVariant(hole.slice(0,2),board,'holdem').rank,[8,14]);
 assert.equal(E.evalVariant(hole,board,'omaha').rank[0],0);
 assert.deepEqual(E.evalVariant(cs('14h 13h 2c 3c'),cs('12h 11h 10h 8d 9c'),'omaha').rank,[8,14]);
 assert.deepEqual(E.evalVariant(cs('14s 6d'),cs('7h 8s 9c'),'shortdeck').rank,[4,9]);
-assert.equal(E.label(E.evalVariant(cs('14h 13h'),cs('12h 9h 7h'),'shortdeck').rank,'shortdeck'),'同花');
+assert.equal(E.label(E.evalVariant(cs('14h 13h'),cs('12h 9h 7h'),'shortdeck').rank,'shortdeck'),'同花 A 高');
 assert.equal(E.evalVariant(cs('14h 13h'),cs('12h 9h 7h'),'shortdeck').rank[0],6);
 assert.equal(E.evalVariant(cs('14h 14d'),cs('14c 13h 13s'),'shortdeck').rank[0],5);
 let t=E.room('PLO',false,2,'omaha');t.p[0]=E.player('0','0',1000);t.p[1]=E.player('1','1',1000);E.start(t,1000);E.tick(t,t.due);assert.equal(E.maxRaise(t,t.p[t.actor]),60);assert.equal(E.action(t,t.actor,'raise',61),false);assert.equal(E.action(t,t.actor,'all',0),false);assert(E.action(t,t.actor,'raise',60));

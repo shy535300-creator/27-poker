@@ -4,3 +4,18 @@ function csv(rows){return '\ufeff'+rows.map(r=>r.map(v=>{let s=String(v??'');if(
 function historyCSV(hands,id){return csv([['Time','Table','Hand','Mode','Variant','BB','Starting chips','Ending chips','Net chips','Own cards','Result'],...hands.flatMap(h=>{const p=h.players?.find(p=>p?.privateId===id);return p?[[new Date(h.time).toISOString(),h.table,h.hand,h.kind,h.variant,h.bb,p.startingStack,p.stack,p.stack-p.startingStack,p.privateCards?.map(c=>`${c.r}${c.s}`).join(' '),h.result]]:[]})]);}
 function report(db){const completed=db.history||[];return {completedHands:completed.length,activeTables:db.rooms.filter(r=>r.p.some(Boolean)&&r.phase!=='closed').length,walletTotal:Object.values(db.users).reduce((n,u)=>n+u.wallet,0),issued:db.issued,finishedTournaments:db.tournaments.filter(t=>t.status==='finished').length,openTickets:(db.tickets||[]).filter(t=>t.status==='open').length,openReports:(db.reports||[]).filter(t=>t.status==='open').length};}
 module.exports={stats,csv,historyCSV,report};
+
+// Public HUD: completed hands on the current table only. No private cards or wallet data.
+function tableHUD(hands,id){
+ const counts=Object.fromEntries(['vpip','pfr','threeBet','fourBet','foldThreeBet','cBet','foldCBet','wtsd','wsd'].map(k=>[k,{hits:0,opportunities:0}]));
+ const add=(k,v)=>{counts[k].opportunities++;if(v)counts[k].hits++};let played=0,postAgg=0,postCall=0;
+ for(const h of hands){const p=h.players?.find(x=>x?.privateId===id);if(!p||!Array.isArray(h.actions)||!h.actions.length)continue;played++;const me=p.seat,pre=h.actions.filter(x=>x.street===0),mine=pre.filter(x=>x.seat===me);add('vpip',mine.some(x=>x.paid>0&&['call','raise'].includes(x.action)));add('pfr',mine.some(x=>x.action==='raise'));let raises=0,ownRaise=false,lastAgg=null,seen=new Set();
+ for(const a of pre){if(a.seat===me){const opp=(k,eligible,hit)=>{if(eligible&&!seen.has(k)){seen.add(k);add(k,hit)}};opp('threeBet',raises===1&&a.raiseAllowed===true,a.action==='raise');opp('fourBet',raises===2&&a.raiseAllowed===true,a.action==='raise');opp('foldThreeBet',raises===2&&ownRaise&&a.need>0,a.action==='fold');if(a.action==='raise')ownRaise=true}if(a.action==='raise'){raises++;lastAgg=a.seat}}
+ const flop=h.frames?.find(f=>f.street===1),saw=!!(flop?.players?.[me]&&!flop.players[me].fold);if(saw){add('wtsd',!!h.showdown&&!p.fold);if(h.showdown&&!p.fold)add('wsd',(h.awards?.[me]||0)>0)}
+ let firstBet=null,betCount=0,foldSeen=false,cbetSeen=false;for(const a of h.actions.filter(x=>x.street===1)){if(firstBet===null&&a.seat===me&&lastAgg===me&&a.raiseAllowed===true&&!cbetSeen){add('cBet',a.action==='raise');cbetSeen=true}if(betCount===1&&firstBet===lastAgg&&lastAgg!==me&&a.seat===me&&!foldSeen&&a.need>0){add('foldCBet',a.action==='fold');foldSeen=true}if(a.action==='raise'){if(firstBet===null)firstBet=a.seat;betCount++}}
+ for(const a of h.actions.filter(x=>x.street>0&&x.seat===me)){if(a.action==='raise')postAgg++;if(a.action==='call'&&a.paid>0)postCall++}
+ }return {hands:played,metrics:Object.fromEntries(Object.entries(counts).map(([k,v])=>[k,{...v,pct:v.opportunities?Math.round(v.hits/v.opportunities*1000)/10:null}])),aggression:postCall?Math.round(postAgg/postCall*100)/100:null};
+}
+let hudCache={history:null,last:null,tables:new Map()};
+function recentTableHUD(history,key,id){const last=history.at(-1)?.id;if(hudCache.history!==history||hudCache.last!==last)hudCache={history,last,tables:new Map()};let table=hudCache.tables.get(key);if(!table){table={hands:history.filter(h=>h.key===key).slice(-50),players:new Map()};hudCache.tables.set(key,table)}if(!table.players.has(id))table.players.set(id,tableHUD(table.hands,id));return table.players.get(id)}
+module.exports.tableHUD=tableHUD;module.exports.recentTableHUD=recentTableHUD;
