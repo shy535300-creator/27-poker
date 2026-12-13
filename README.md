@@ -155,3 +155,16 @@ Original 27 POKER red/silver brand artwork is reused with a transparent wordmark
 - 滑軌填色、快捷比例選取狀態及 ALL-IN 標示即時同步，同回合的伺服器更新保留已調整金額。
 - 自己座位與手牌下移，橫式手機使用全幅桌面與右下角操作區，保留底池及桌上籌碼。
 - Chromium 五種視窗尺寸使用測試狀態與模擬請求驗證；正式環境與實機未驗證。本版不修改遊戲引擎或帳務。
+
+## V0.9.22 — PostgreSQL 單一寫入者部署診斷
+
+- 保留 `pg_try_advisory_lock(270027)`；只有持鎖連線可載入及寫入牌局快照。
+- 啟動時每 2 秒安全重試，預設上限 90 秒；可選 `DB_LOCK_WAIT_MS=90000`（0–300000）。
+- 在首次衝突與逾時時列出同一資料庫的持鎖 PID、application_name、backend_start、state，未取得權限時僅記錄診斷不可用。
+- SIGTERM/SIGINT 停止接收新 API/WS、等待已排入的寫入完成，再關閉 PostgreSQL 連線；初始化失敗亦關閉連線。
+- `npm run db:lock-status` 只查詢鎖，不修改資料，不強制終止連線。請在已安全設定 `DATABASE_URL` 的環境執行，勿公開連線字串。
+
+### Render 更新注意
+本程式仍是單一寫入者架構。Render 零停機部署會先等新版健康才停止舊版，等待鎖不能解決持續運作的舊版造成的交接死鎖。先取消進行中的部署，確認所有共用同一資料庫的舊 Poker Web Service 已停止，再啟動新版。不要停止或刪除 PostgreSQL/Redis，不要手動強制解除鎖。若持鎖仍未釋放，執行診斷或請 Render 支援確認連線所有者。Render 付費 persistent disk 可改用先停後啟部署，但本版不要求購買磁碟；真正零停機需要額外的協調交接架構。
+
+本次本機驗證：build、鎖取得/等待/逾時/診斷模擬、資料庫 SQL 合約/回滾模擬、連線設定及 10,000 隨機牌局、雙帳號與重啟持久化測試通過。未連到使用者正式 Render/PostgreSQL，未驗證真實持鎖連線。
