@@ -1,0 +1,2 @@
+27 POKER ready
+PASS: SNG auto-start after full registration, virtual wallet separation, customized blinds/ante, time and variant through HTTP, pause request cancel

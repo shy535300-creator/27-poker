@@ -1,0 +1,15 @@
+
+> 27-poker@0.9.0 test
+> node test.js && node tests/tournament.test.js && node tests/platform.test.js
+
+PASS: 10,000 隨機多人牌局、籌碼守恆、牌型判定
+27 POKER ready
+27 POKER ready
+PASS: 兩個帳號共桌、底牌隔離、結算、離桌返還、重啟持久化
+PASS: 1 U 報名費與 20,000 起始碼分離、總帳守恆
+PASS: 900 額外 2/6/9 人隨機牌局；6/9 人桌 MTT 分桌、併桌、盲注升級、冠軍結算（模組測試）
+27 POKER ready
+PASS: 7 真人帳號 MTT HTTP 入場分桌、4桌功能雙桌帶入與指定離桌、後台防重複派額度、停權、好友、同步設定、素材路由、稽核
+
+Browser: BLOCKED (ERR_BLOCKED_BY_ADMINISTRATOR).
+Dependency lock: ENOTCACHED; real PostgreSQL/Redis/WSS tests not run.

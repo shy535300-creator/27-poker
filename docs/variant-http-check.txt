@@ -1,0 +1,3 @@
+27 POKER ready
+PASS: Omaha/Short Deck two-account API creation, private cards, pot-limit rejection, settlement and cash-out
+PASS: 7 真人帳號 MTT HTTP 入場分桌、4桌功能雙桌帶入與指定離桌、後台防重複派額度、停權、好友、同步設定、素材路由、稽核
