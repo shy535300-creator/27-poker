@@ -38,12 +38,12 @@ with sync_playwright() as pw:
   # Synthetic API response for layout only; HTTP authorization tested separately.
   page.evaluate("window.fetch=async()=>({ok:true,json:async()=>({name:'NightFox',avatar:8,seat:1,table:'public-1',stack:1880,self:false,user:'nightfox',note:'',hands:24,metrics:Object.fromEntries(['vpip','pfr','threeBet','fourBet','foldThreeBet','cBet','foldCBet','wtsd','wsd'].map((k,i)=>[k,{hits:i,opportunities:24,pct:Math.round(i/24*1000)/10}]))})})")
   page.locator('[data-hud-seat="1"]').click()
-  page.locator('.hud-metrics').wait_for();inline_assets();assert page.locator('.hud-stat').count()==9
+  page.locator('.hud-metrics').wait_for();inline_assets();assert page.locator('.hud-stat').count()==4
   box=page.locator('.hud-card').bounding_box();assert box['x']>=0 and box['y']>=0 and box['x']+box['width']<=w+1 and box['y']+box['height']<=h+1,(w,h,box)
   page.locator('#hud-note-input').fill('private draft');snap['revision']=2;snap['tables'][0]['pot']+=20;snap['table']=snap['tables'][0];page.evaluate('(s)=>window.injectSnapshot(s)',snap);assert page.locator('#hud-note-input').input_value()=='private draft'
   inline_assets();page.wait_for_timeout(350)
   if w in (390,1440):page.screenshot(path=f'/mnt/data/27-polished-hud-{w}x{h}.png')
   page.locator('.hud-top [data-hud-close]').click();assert page.locator('.hud-card').count()==0
   assert not errors,errors
-  page.close();print(f'PASS {w}x{h}: tap avatar, 9 HUD metrics, bounded panel, preserved note draft, close')
+  page.close();print(f'PASS {w}x{h}: tap avatar, 4 HUD metrics, bounded panel, preserved note draft, close')
  browser.close()

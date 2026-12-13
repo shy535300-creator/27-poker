@@ -4,7 +4,7 @@ const id=()=>crypto.randomBytes(12).toString('hex');
 const own=(o,k)=>Object.hasOwn(o,k)?o[k]:undefined;
 const text=(v,max=300)=>String(v??'').trim().slice(0,max);
 const check=(v,msg)=>{if(!v)throw Error(msg);return v};
-function init(db){for(const k of ['friendRequests','clubs','notifications','reports','announcements','tickets','messages'])db[k]??=[];for(const u of Object.values(db.users)){u.blocks??=[];u.contacts??=[];u.notes??={}}}
+function init(db){for(const k of ['friendRequests','clubs','notifications','reports','announcements','tickets','messages'])db[k]??=[];for(const u of Object.values(db.users)){u.blocks??=[];u.contacts??=[];u.notes??={};u.tags??={};u.mutes??=[]}}
 function person(db,user,target){const v=own(db.users,text(target,20).toLowerCase());return check(v&&v.id!==user.id&&!v.suspended&&v,'找不到其他會員')}
 function blocked(a,b){return a.blocks?.includes(b.id)||b.blocks?.includes(a.id)}
 function notify(db,user,body){db.notifications.push({id:id(),user,text:body,time:Date.now(),read:false});if(db.notifications.length>20000)db.notifications.splice(0,db.notifications.length-20000)}
@@ -15,6 +15,8 @@ case 'respond':r=check(db.friendRequests.find(x=>x.id===b.id&&x.to===u.id),'邀�
 case 'remove':v=person(db,u,b.user);u.contacts=u.contacts.filter(k=>k!==v.id);v.contacts=v.contacts.filter(k=>k!==u.id);break;
 case 'block':v=person(db,u,b.user);if(b.remove===true)u.blocks=u.blocks.filter(k=>k!==v.id);else{check(u.blocks.length<100||u.blocks.includes(v.id),'封鎖已達上限');if(!u.blocks.includes(v.id))u.blocks.push(v.id);u.contacts=u.contacts.filter(k=>k!==v.id);v.contacts=v.contacts.filter(k=>k!==u.id);db.friendRequests=db.friendRequests.filter(r=>!(r.from===u.id&&r.to===v.id||r.to===u.id&&r.from===v.id))}break;
 case 'message':v=person(db,u,b.user);check(u.contacts.includes(v.id)&&!blocked(u,v),'僅可傳訊息給好友');r=check(text(b.message,300),'訊息不可空白');check(!db.messages.some(m=>m.from===u.id&&Date.now()-m.time<1000),'請勿快速連續傳訊');db.messages.push({id:id(),from:u.id,to:v.id,text:r,time:Date.now()});if(db.messages.length>20000)db.messages.shift();notify(db,v.id,`${u.name} 傳送私人訊息`);break;
+case 'tag':v=person(db,u,b.user);check(['','red','amber','green','blue','purple','grey'].includes(b.tag),'標記不合法');check(Object.keys(u.tags).length<200||Object.hasOwn(u.tags,v.id),'標記已達上限');if(b.tag)u.tags[v.id]=b.tag;else delete u.tags[v.id];break;
+case 'mute':v=person(db,u,b.user);if(b.remove===true)u.mutes=u.mutes.filter(k=>k!==v.id);else{check(u.mutes.length<100||u.mutes.includes(v.id),'靜音已達上限');if(!u.mutes.includes(v.id))u.mutes.push(v.id)}break;
 case 'note':v=person(db,u,b.user);check(Object.keys(u.notes).length<100||Object.hasOwn(u.notes,v.id),'備註已達上限');if(text(b.note))u.notes[v.id]=text(b.note);else delete u.notes[v.id];break;
 case 'club-create':check(db.clubs.filter(c=>c.owner===u.id).length<3,'最多建立三個俱樂部');r=check(text(b.name,40),'請輸入俱樂部名稱');db.clubs.push({id:id(),name:r,owner:u.id,invite:id(),members:[u.id],announcement:'',time:Date.now()});break;
 case 'club-join':c=check(db.clubs.find(c=>c.invite===b.invite),'邀請碼無效');check(!c.members.includes(u.id),'已加入');check(c.members.length<100,'俱樂部已滿');c.members.push(u.id);notify(db,c.owner,`${u.name} 加入 ${c.name}`);break;
