@@ -1,0 +1,10 @@
+'use strict';
+const a=require('node:assert/strict');const {postgresOptions,redisOptions,connectionHint}=require('../connections');
+let p=postgresOptions('postgres://alice:p%40ss@dpg-example-a.singapore-postgres.render.com/db');let u=new URL(p.connectionString);a.equal(u.searchParams.get('sslmode'),'verify-full');a.equal(u.password,'p%40ss');a.equal(p.connectionTimeoutMillis,10000);
+a.equal(new URL(postgresOptions('postgresql://u:p@dpg-example-a/db').connectionString).searchParams.has('sslmode'),false);
+a.equal(new URL(postgresOptions('postgresql://u:p@localhost:5432/db').connectionString).searchParams.has('sslmode'),false);
+a.equal(new URL(postgresOptions('postgres://u:p@dpg-example-a.oregon-postgres.render.com/db?sslmode=require').connectionString).searchParams.get('sslmode'),'verify-full');
+a.throws(()=>postgresOptions('postgres://u:p@dpg-example-a.oregon-postgres.render.com/db?sslmode=disable'),/verified TLS/);
+a.equal(redisOptions('redis://red-example:6379').url,'redis://red-example:6379');a.equal(new URL(redisOptions('redis://u:p@oregon-kv.render.com:6379').url).protocol,'rediss:');a.equal(new URL(redisOptions('rediss://u:p@singapore-redis.render.com:6379').url).protocol,'rediss:');
+a.match(connectionHint({code:'ENOTFOUND',message:'secret'},'PostgreSQL startup'),/hostname resolution failed/);a.doesNotMatch(connectionHint(new Error('SSL failed postgres://u:secret@host/db'),'PostgreSQL startup'),/secret/);
+console.log('PASS: Render connection URL normalization, TLS enforcement and redacted diagnostics (offline unit tests)');

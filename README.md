@@ -68,3 +68,20 @@ GitHub Actions 已設定臨時 PostgreSQL、Redis 及 Chromium 瀏覽器驗收�
 - 最新實際測試結果以 `docs/v093-test-results.txt` 為準。原始需求與完整缺口請看 `docs/original-specification.txt` 和 `docs/feature-status.md`。
 - 本機測試不等於正式部署或美術驗收；Fast Fold、PKO、Mystery Bounty、衛星賽、多日賽、3D 搓牌、進階 HUD/GTO、完整影音、獨立多桌視窗、安全及負載驗收仍未完成。
 - 全部 U 均為免費不可兌現的虛擬點數。
+
+## V0.9.4 — 規則及營運補強（非 V1.0）
+- 新玩法：PLO5、PLO6、Pot-Limit Omaha Hi-Lo 8-or-better；牌組容量檢查、高低分池及個別邊池，奇數籌碼高牌半池優先。高低牌均需恰用兩張底牌及三張公共牌。新增 3/7/8 人座位（實際可用桌型受牌組容量限制）。
+- 牌桌管理：空桌改名、帶入上下限、操作秒數、維護；安全關桌在當手完成後返還剩餘虛擬點數。管理員單筆派額度強制 requestId，重複識別碼異動內容不一致時拒絕。
+- 錦標賽：一般未觸發淘汰、盲注升級、泡沫、重入或管理操作的牌桌可以獨立續局；上述同步情境仍使用手牌結算屏障。進行中的賽事可在安全手牌邊界取消並依各人實際付費入場次數退還虛擬報名額度；取消不發放名次獎勵。
+- 延遲觀戰：僅公開牌桌已完成且結算滿 60 秒的歷史牌局，未公開底牌不回傳，非即時直播。
+- 最高管理員及帳務角色可透過 `/api/admin/ledger.csv` 匯出虛擬帳務。玩家可選擇自動使用時間池。相同伺服器快照不重建整個 DOM。
+- Render 建置、啟動指令與既有環境變數不變。新增 PostgreSQL 啟動錯誤提示；ENOTFOUND 仍須修正資料庫實際區域／內部網址，程式不會自行改用暫存檔或不安全外部連線。
+- 仍然未完成：Fast Fold、Spin 型、Flip 型、Ranked、PKO、Mystery Bounty、Satellite、多日賽、完整門票與 Rebuy/Add-on、專業 HUD/GTO、即時延遲直播、多桌獨立視窗、原畫與 3D 動畫、完整音效圖庫、完整營運/安全系統、正規化帳務主要復原來源及跨伺服器同步。正式 PG/Redis/WSS、瀏覽器、負載與安全驗收均未完成。不可兌現虛擬額度限定。
+- `npm install --package-lock-only --offline` 因 pg 套件未快取（ENOTCACHED）未能建立鎖檔，不能改用 npm ci；可在有套件庫連線的環境執行 npm install 並提交生成的 lockfile。
+
+## V0.9.5 Render TLS 啟動修正
+
+- PostgreSQL Render 公開主機名自動使用 `sslmode=verify-full`，保留私網與本機 URL 行為；不關閉憑證驗證。Redis Render 公開主機名自動使用 `rediss://`；私網保持 `redis://`。正式外部存取仍需適當 IP 白名單，優先使用同工作區同區域內部連線。
+- PostgreSQL 初始化與 Redis 啟動錯誤分別顯示，連線 URL 不應出現在診斷訊息。Redis 重試設上限。
+- 本機 build、連線設定單元測試通過。全套 npm test 執行至最後一個 HTTP 測試時逾時；該 HTTP 測試獨立重跑通過。Redis 重試微調後重新執行 build 與連線設定單元測試通過。詳見 docs/v095-test-results.txt、docs/v095-ops-retry.txt。
+- 未安裝正式外部依賴、未驗證 Render 真實 TLS 握手、PostgreSQL／Redis/WSS 及瀏覽器實機。此版為部署修正候選版，不是 V1.0，也沒有完成其餘尚缺的產品功能。

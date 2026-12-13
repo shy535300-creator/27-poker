@@ -1,0 +1,2 @@
+27 POKER ready
+PASS: mandatory transaction IDs, mismatched retries, table buy-in/maintenance, PLO6 live API, safe close/refunds, ledger CSV RBAC, delayed-watch gating

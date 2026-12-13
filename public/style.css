@@ -30,3 +30,8 @@ textarea{font:inherit;color:inherit;background:#101318;border:1px solid #343a44;
 .felt.theme17{background:url("/assets/tables/17.svg") center/100% 100% no-repeat;inset:0;outline:0;box-shadow:none;}
 .felt.theme18{background:url("/assets/tables/18.svg") center/100% 100% no-repeat;inset:0;outline:0;box-shadow:none;}
 .felt.theme19{background:url("/assets/tables/19.svg") center/100% 100% no-repeat;inset:0;outline:0;box-shadow:none;}
+/* Five/six-card variants: keep hand readable without covering seat identity. */
+:is(.variant-omaha5,.variant-omaha6,.variant-omahahilo) .holes{gap:0}
+:is(.variant-omaha5,.variant-omaha6,.variant-omahahilo) .holes .pc{width:2.65cqw;min-width:12px}
+:is(.variant-omaha5,.variant-omaha6,.variant-omahahilo) .seat.me .holes .pc{width:4.5cqw;min-width:20px;max-width:44px}
+@media(max-width:600px){:is(.variant-omaha5,.variant-omaha6,.variant-omahahilo) .holes .pc{width:3.3cqw;min-width:11px}:is(.variant-omaha5,.variant-omaha6,.variant-omahahilo) .seat.me .holes .pc{width:6.9cqw;min-width:20px}}

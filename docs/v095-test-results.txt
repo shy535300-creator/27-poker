@@ -1,0 +1,30 @@
+
+> 27-poker@0.9.5 test
+> node tests/connections.test.js && node tests/variants.test.js && node tests/rules-fixed.test.js && node test.js && node tests/tournament.test.js && node tests/tournament-config.test.js && node tests/platform.test.js && node tests/sng-http.test.js && node tests/social.test.js && node tests/expanded.test.js && node tests/admin-roles.test.js && node tests/aof.test.js && node tests/omaha-expanded.test.js && node tests/ops-expanded.test.js && node tests/ops-http.test.js
+
+PASS: Render connection URL normalization, TLS enforcement and redacted diagnostics (offline unit tests)
+PASS: Omaha exactly 2+3, pot limit, Short Deck wheel/flush rankings, 1200 random variant hands and chip conservation
+PASS: fixed wheel, full house, four of a kind, kicker, heads-up order, uncalled return, layered side pots, short all-in reopening
+PASS: 10,000 隨機多人牌局、籌碼守恆、牌型判定
+27 POKER ready
+27 POKER ready
+PASS: 兩個帳號共桌、底牌隔離、結算、離桌返還、重啟持久化
+PASS: 1 U 報名費與 20,000 起始碼分離、總帳守恆
+PASS: 900 額外 2/6/9 人隨機牌局；6/9 人桌 MTT 分桌、併桌、盲注升級、冠軍結算（模組測試）
+PASS: custom tournament blinds/ante, variants, time settings, breaks, min players, SNG configuration, tied placement and virtual award conservation
+27 POKER ready
+PASS: Omaha/Short Deck/AoF two-account API creation, private cards, pot-limit rejection, settlement and cash-out
+PASS: 7 真人帳號 MTT HTTP 入場分桌、4桌功能雙桌帶入與指定離桌、後台防重複派額度、停權、好友、同步設定、素材路由、稽核
+27 POKER ready
+PASS: SNG auto-start after full registration, virtual wallet separation, customized blinds/ante, time and variant through HTTP, pause request cancel
+27 POKER ready
+27 POKER ready
+PASS: social request/accept, private messages, blocking, notes isolation, clubs, notifications, support, reports, announcements, batch credit rollback and idempotency, restart persistence, PWA route
+PASS: late registration, re-entry, duplicate rejection, ranking and virtual prize conservation, event replay privacy, analytics and CSV sanitization
+27 POKER ready
+PASS: admin role isolation, staff creation and revocation, secret-free audit, nine independent seats and table limit
+PASS: 600 AoF hands, preflop-only actions, rejected call/raise, timeout fold, chip conservation
+PASS: 600 PLO5/PLO6/Hi-Lo hands, split pot, eight-or-better qualification, deck capacity and conservation
+PASS: automatic time bank extends server deadline without resetting it
+PASS: independent MTT continuation, synchronized elimination, safe cancellation and refunds
+27 POKER ready
