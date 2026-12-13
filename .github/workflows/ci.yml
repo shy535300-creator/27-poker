@@ -1,0 +1,43 @@
+name: Verify poker project
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: poker_ci
+          POSTGRES_PASSWORD: ephemeral_ci_only
+          POSTGRES_DB: poker_ci
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U poker_ci -d poker_ci" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: npm test
+      - name: Real service integration (disposable services only)
+        run: npm run test:integration
+        env:
+          POKER_DISPOSABLE_INTEGRATION_DB: '1'
+          DATABASE_URL: postgresql://poker_ci:ephemeral_ci_only@127.0.0.1:5432/poker_ci
+          REDIS_URL: redis://127.0.0.1:6379
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-browser-screenshots
+          path: docs/screenshots/
