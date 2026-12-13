@@ -139,3 +139,19 @@ Original 27 POKER red/silver brand artwork is reused with a transparent wordmark
 - Chip stacks generated from actual server wager integers, with denomination and count. Pot stacks represent collected contributions only; total pot label still includes current bets. A count label compresses stacks above six chips. No change to accounting or rules.
 - Original 27 POKER artwork; visual references from Natural8 table features and publicly documented WPT layout. Video frame-by-frame playback unavailable; no claim of exact UI parity. 
 - Verified local Chromium fixtures (1440x900, 1280x720, 390x844, 375x667, 844x390), chip value conservation in UI, no overlay of timer button on hero hole cards, ALL-IN sizing and preset sizing, no illegal raise controls, HUD interactions; backend tests: enhancements, fixed rules, 10,000 random hands, two-account local restart/persistence, preaction, HUD. Live Render, physical devices, full load tests not performed.
+
+## V0.9.19 — Reference-aligned table and live POT
+- Reworked table proportions, felt information, lower-right actions and percentage presets (33/50/75/100/150 by default). Own current street wagers sit directly above the hole cards. All current wagers have independent denomination stacks and amount labels, without a boxed badge. Original brand assets retained.
+- POT is the authoritative server total, including all current wagers. Collected chip stacks represent total less current wagers until settlement. At street transitions current wager stacks disappear and become collected chips; the POT does not change merely because the street changes. Removed the duplicate own cumulative contribution label. The existing server accounting is unchanged.
+- Verified a three-player engine sequence 30→130→220→300 and street transition; fixed rules and enhancement tests; syntax checks and five Chromium fixture viewports with pot, chip stack, wager clearing, control and HUD assertions. Screenshots are test fixture renderings. No production Render or physical-device tests in this release; no claim of exact competitor UI or complete platform feature parity.
+
+## V0.9.20 — Larger chip stacks
+- Physical wager chip width: up to 49px desktop, 34px portrait, 31px landscape; collected pot up to 54px desktop. Tight per-stack SVG viewBox removes unused vertical space and preserves visible denomination stacks. Larger amount labels and thicker edges. No changes to game or accounting rules.
+- `npm run build` and `python tests/action-dock-dom.py` passed five Chromium viewport fixtures (synthetic game state); live Render not tested.
+
+## V0.9.21 — 同步下注控制與座位位置
+- 快捷比例、滑軌、直接輸入、加減鍵與加注顯示共用籌碼金額，調整不送出下注。
+- 空白／不合法的輸入暫停加注確認；在合法範圍內的數字即時更新滑軌；離開輸入框完成校正。
+- 滑軌填色、快捷比例選取狀態及 ALL-IN 標示即時同步，同回合的伺服器更新保留已調整金額。
+- 自己座位與手牌下移，橫式手機使用全幅桌面與右下角操作區，保留底池及桌上籌碼。
+- Chromium 五種視窗尺寸使用測試狀態與模擬請求驗證；正式環境與實機未驗證。本版不修改遊戲引擎或帳務。

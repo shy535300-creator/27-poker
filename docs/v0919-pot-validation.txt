@@ -1,0 +1,6 @@
+PASS npm run build
+PASS fixed poker rules, uncalled returns and layered side pots
+PASS enhancements tests
+PASS direct engine pot sequence: 30 -> 130 -> 220 -> 300; next street remains 300, current wagers zero
+PASS tests/action-dock-dom.py: 1440x900, 390x844, 375x667, 844x390, 1280x720. Fixture tests assert server POT display, collected chips, own bet alignment, next-street wager removal and unchanged POT, chip denomination totals, controls and HUD.
+Not tested: live Render deployment, real physical phones, performance under load. Screenshots use synthetic layout fixtures.

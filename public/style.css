@@ -241,3 +241,198 @@ textarea{font:inherit;color:inherit;background:#101318;border:1px solid #343a44;
 .arena-canvas .hero-time-control{top:calc(100% + 16px);left:calc(50% - 142px);}.arena-canvas .action-dock .bet-presets button:focus-visible,.arena-canvas .unified-time:focus-visible{outline:2px solid #ffe3ac;outline-offset:2px;}
 @media(max-width:800px) and (min-height:501px){.arena-canvas .hero-time-control{left:calc(50% - 110px);top:calc(100% + 12px);}}
 @media(max-height:500px){.arena-canvas .hero-time-control{left:calc(50% - 91px);top:calc(100% + 7px);}}
+
+/* V0.9.19 — six-seat reference composition: one continuous arena, hero and action keys share a baseline. */
+.arena-canvas .felt-info{position:absolute;z-index:1;left:65%;top:51%;display:grid;gap:3px;transform:translate(-50%,-50%);font-size:clamp(9px,.85vw,12px);line-height:1.1;letter-spacing:.02em;color:#c6e7cd80;pointer-events:none;text-shadow:0 1px 2px #0002;white-space:nowrap}
+.arena-canvas .felt-info b{font-weight:700;color:#c6e7cda6}
+.arena-canvas .center .pot{border:0;border-radius:5px;min-height:0;box-shadow:none;background:#10291dc9;color:#ffe4a1;padding:3px 9px;font-size:clamp(13px,1.4vw,20px);gap:4px;line-height:1.2}
+.arena-canvas .center .pot small{font-size:inherit;letter-spacing:0;color:#e4ddaa;font-weight:600}
+.arena-canvas .center .cards .blank{display:none}
+.arena-canvas .center .cards:empty{display:none}
+.arena-canvas .center .cards{justify-content:center;min-height:0}
+.arena-canvas .center{gap:5px}
+.arena-canvas .table-wager .wager-number{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#fff4d6;font-weight:700;text-shadow:0 1px 3px #000;letter-spacing:0}
+.arena-canvas .table-wager .contributed-label{display:none}
+.arena-canvas .table-wager:not(:has(.chip-stacks)) .contributed-label{display:block}
+.arena-canvas .own-wager,.arena-canvas .seats-9 .own-wager{left:50%;top:65%;transform:translate(-50%,-50%);}
+.arena-canvas .chip-pile{width:clamp(20px,2.2cqw,33px);height:clamp(21px,2.1cqw,31px);margin-left:-3px}
+.arena-canvas .center .chips .chip-pile{width:clamp(23px,2.5cqw,36px);height:clamp(22px,2.4cqw,35px)}
+.arena-canvas .wager-top{left:var(--x);top:var(--y)}
+.arena-bottom-tools{display:none}
+.arena-canvas .action-dock .actions button{background:linear-gradient(180deg,#dc5b62 0%,#b52d3c 46%,#912433 50%,#691925 100%);border:1px solid #d46b70;border-radius:5px;box-shadow:0 3px 0 #43121b,inset 0 1px #ffe0cf55;color:#fff5ed;font-weight:800}
+.arena-canvas .action-dock .actions button.green{background:linear-gradient(#d15b61,#a32b39 50%,#771c2b);border-color:#c66b70}
+.arena-canvas .action-dock .actions button.red{background:linear-gradient(#e46b6c,#b23241 46%,#891c2b);border-color:#ff9994}
+.arena-canvas .action-dock .actions button:disabled{filter:grayscale(.7);opacity:.5}
+.arena-canvas .action-dock .actions button:active{transform:translateY(2px);box-shadow:0 1px 0 #43121b}
+.arena-canvas .action-dock .bet-presets button{background:linear-gradient(#514b49,#292829);border:1px solid #7a706c;border-radius:3px;box-shadow:inset 0 1px #fff2;color:#f3e8d8}
+.arena-canvas .action-dock .bet-adjust .step-bet{background:linear-gradient(#514b49,#292829);border-color:#7a706c;border-radius:3px}
+.arena-canvas .action-dock .bet-adjust #amount{background:#171718;border-color:#625b53;border-radius:3px;color:#fff3db}
+.arena-canvas .action-dock .bet-presets{gap:4px}
+.arena-canvas .action-dock .dock-main{gap:5px}
+.arena-canvas .action-dock .dock-buttons.actions{gap:5px}
+.arena-canvas .seat .plate{border:0;border-radius:3px;box-shadow:0 2px 4px #0007;background:linear-gradient(#121b20eb,#071118ed);padding:3px 4px 4px}
+.arena-canvas .seat .stack{color:#8bc5d5;font-weight:750;letter-spacing:0}
+.arena-canvas .seat.me .stack{color:#dcf5f9}
+.arena-canvas .seat.me .plate{outline:1px solid #b1c17f}
+.arena-canvas .seat.me.active .plate{outline:2px solid #c5e08b;box-shadow:0 0 8px #c0e98466}
+.arena-canvas .seat.win .plate{outline:2px solid #edce82;box-shadow:0 0 10px #edce8266}
+.arena-canvas .seat .dealer{background:#dcc75e;border:1px solid #eade8b;color:#29321e}
+.arena-canvas .rail{border-color:#ad8875;background:linear-gradient(150deg,#b9a194 0%,#776154 8%,#392e2c 36%,#675044 78%,#c6aa91 100%);box-shadow:0 5px 0 #241b19,0 14px 25px #0008,inset 0 1px #fff6}
+.arena-canvas .rail:before{background:linear-gradient(150deg,#6b5148,#332829 32%,#746057 80%,#a08b7a);box-shadow:inset 0 2px 4px #0008,0 1px #fff3;border-color:#3c2d26}
+.arena-canvas .felt.green{background:radial-gradient(ellipse at 50% 42%,#2b7049,#175337 73%,#113c2b);box-shadow:inset 0 0 26px #0a261b99;outline-color:#b7ae7e55}
+.arena-canvas .watermark{width:clamp(130px,22cqw,310px);top:51%;left:43%;opacity:.42}
+.arena-canvas .hero-hand{padding:2px 5px;font-size:10px;top:calc(100% + 4px);border:0;background:#101b18a8;color:#f1dfae}
+@media(min-width:801px) and (min-height:501px){
+ .table-mode:not(.arena-multitable) .arena-game .gametop{min-height:39px;padding:3px 12px;background:#1b191a;border-color:#483b35}
+ .table-mode:not(.arena-multitable) .arena-canvas{display:block;position:relative;background:radial-gradient(ellipse at 50% 40%,#3c3432,#242022 64%,#151416);isolation:isolate}
+ .table-mode:not(.arena-multitable) .arena-canvas .stage,.table-mode:not(.arena-multitable) .arena-canvas .stage:has(+.result +.controls .preaction-bar){position:absolute;inset:0;height:100%;min-height:0;overflow:hidden}
+ .table-mode:not(.arena-multitable) .arena-canvas .rail{inset:9% 5.5% 11.5%;border-radius:45% / 47%}
+ .table-mode:not(.arena-multitable) .arena-canvas .felt{inset:5% 3%}
+ .table-mode:not(.arena-multitable) .arena-canvas .felt:is(.theme6,.theme7,.theme8,.theme9,.theme10,.theme11,.theme12,.theme13,.theme14,.theme15,.theme16,.theme17,.theme18,.theme19){inset:0}
+ .table-mode:not(.arena-multitable) .arena-canvas .center{top:32%;transform:translate(-50%,0);}
+ .table-mode:not(.arena-multitable) .arena-canvas .center .pc{width:clamp(40px,min(5cqw,9vh),70px)}
+ .table-mode:not(.arena-multitable) .arena-canvas .seat{width:clamp(75px,10cqw,119px)}
+ .table-mode:not(.arena-multitable) .arena-canvas .seat .person{width:clamp(36px,min(5cqw,9vh),70px);height:clamp(36px,min(5cqw,9vh),70px)}
+ .table-mode:not(.arena-multitable) .arena-canvas .seat.me{width:clamp(112px,12cqw,144px)}
+ .table-mode:not(.arena-multitable) .arena-canvas .seat.me .person{width:31px;height:31px;transform:translate(-22px,17px)}
+ .table-mode:not(.arena-multitable) .arena-canvas .seat.me .holes .pc{width:clamp(40px,min(5.1cqw,9vh),68px)}
+ .table-mode:not(.arena-multitable) .arena-canvas :is(.variant-omaha,.variant-omaha5,.variant-omaha6,.variant-omahahilo) .seat.me .holes .pc{width:clamp(23px,3cqw,43px)}
+ .table-mode:not(.arena-multitable) .arena-canvas .own-wager,.table-mode:not(.arena-multitable) .arena-canvas .seats-9 .own-wager{top:65%;left:50%}
+ .table-mode:not(.arena-multitable) .arena-canvas .hero-time-control{top:calc(100% - 10px);left:calc(50% - 124px)}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock.controls{position:absolute;z-index:10;right:1.5%;bottom:1.8%;width:38%;padding:0;}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .dock-main{width:100%;margin:0;max-width:none}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .actions button{min-height:clamp(44px,6.3vh,60px);font-size:clamp(13px,1.2vw,18px)}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .dock-sizing.betrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:5px;align-items:center}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .dock-sizing[hidden]{display:none}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .bet-presets{grid-column:1;grid-row:2}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .bet-adjust{display:contents}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock #slider{grid-column:1/-1;grid-row:1;height:14px}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .bet-adjust .step-bet{grid-row:1;display:none}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .bet-amount{grid-column:2;grid-row:2}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .bet-presets button{font-size:clamp(9px,.9vw,12px);padding:3px 5px;min-height:28px}
+ .table-mode:not(.arena-multitable) .arena-canvas .result{position:absolute;bottom:calc(1.8% + 111px);right:1.5%;width:38%;padding:0;z-index:9;justify-content:center;min-height:15px;background:none}
+ .table-mode:not(.arena-multitable) .arena-canvas .result.win{bottom:12%;right:1.5%;}
+ .table-mode:not(.arena-multitable) .arena-canvas .arena-bottom-tools{display:flex;position:absolute;bottom:2%;left:2%;gap:8px;z-index:10}
+ .arena-bottom-tools button{display:flex;align-items:center;gap:5px;min-height:36px;background:#242323b3;color:#ddd3c6;border:1px solid #61534a;border-radius:4px;font-size:12px;padding:5px 10px}
+}
+@media(max-width:800px) and (min-height:501px){
+ .arena-canvas .felt-info{display:none}
+ .arena-canvas .watermark{left:50%;top:52%;width:40cqw}
+ .arena-canvas .center{top:34%;transform:translate(-50%,0)}
+ .arena-canvas .own-wager,.arena-canvas .seats-9 .own-wager{top:64%;left:50%}
+ .arena-canvas .rail{inset:8% 6% 7%;border-radius:46% / 25%}
+ .arena-canvas .hero-time-control{left:calc(50% - 105px);top:calc(100% - 8px)}
+ .arena-canvas .action-dock .dock-main{gap:4px}
+ .arena-canvas .action-dock .actions button{min-height:49px}
+}
+@media(max-height:500px){
+ .arena-canvas .felt-info{display:none}
+ .arena-canvas .watermark{left:50%;top:53%;width:30cqw}
+ .arena-canvas .center{top:31%;transform:translate(-50%,0)}
+ .arena-canvas .own-wager,.arena-canvas .seats-9 .own-wager{top:62%;left:50%}
+ .arena-canvas .hero-time-control{top:calc(100% - 3px)}
+}
+/* Texture remains part of the felt, not a separate pasted rectangle. */
+.arena-canvas .felt.green{background-image:url('/assets/tables/felt-grain.webp'),radial-gradient(ellipse at 50% 42%,#2b7049,#175337 73%,#113c2b);background-size:180px,100% 100%;background-blend-mode:soft-light,normal}
+.arena-canvas .action-dock .bet-presets button{white-space:nowrap;min-width:0;font-size:clamp(9px,.85vw,12px);padding-inline:3px}
+@media(min-width:801px) and (min-height:501px){
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock.controls{width:39%}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .dock-sizing.betrow{grid-template-columns:minmax(0,1fr) 96px}
+ .table-mode:not(.arena-multitable) .arena-canvas .result{bottom:calc(1.8% + 139px);width:39%}
+ .table-mode:not(.arena-multitable) .arena-canvas .result.win{bottom:16%}
+ .table-mode:not(.arena-multitable) .arena-canvas .seat.me .person{transform:translate(-22px,17px)}
+}
+@media(max-width:800px){.arena-canvas .action-dock .bet-presets button{font-size:10px}}
+@media(max-width:800px) and (min-height:501px) and (max-height:740px){
+ .arena-canvas .own-wager,.arena-canvas .seats-9 .own-wager{top:60%}
+ .arena-canvas .center{top:31%}
+ .arena-canvas .center .pc{width:clamp(30px,10cqw,41px)}
+}
+@media(max-height:500px){
+ .arena-canvas .center{top:29%}
+ .arena-canvas .center .pc{width:clamp(23px,5.5cqw,34px)}
+ .arena-canvas .own-wager,.arena-canvas .seats-9 .own-wager{top:58%}
+ .arena-canvas .hero-time-control{top:calc(100% - 18px)}
+ .arena-canvas .action-dock .bet-adjust{display:grid;grid-template-columns:24px minmax(0,1fr) 24px 70px;gap:3px;}
+ .arena-canvas .action-dock .bet-adjust>*{grid-column:auto!important;grid-row:auto!important}
+ .arena-canvas .action-dock .bet-presets button{font-size:8px;padding:3px 1px}
+}
+
+/* V0.9.20 — larger, tightly cropped physical chip stacks. */
+.arena-canvas .chip-stacks{gap:1px;align-items:flex-end;isolation:isolate}
+.arena-canvas .chip-pile{width:clamp(34px,3.6cqw,49px);height:auto;aspect-ratio:var(--pile-ratio,40 / 38);margin-left:-5px;flex-shrink:0}
+.arena-canvas .chip-pile:first-child{margin-left:0}
+.arena-canvas .chip-pile svg{width:100%;height:100%;filter:drop-shadow(0 2px 1px #0008)}
+.arena-canvas .center .chips .chip-pile{width:clamp(37px,3.9cqw,54px);height:auto}
+.arena-canvas .wager-number{font-size:clamp(13px,1.1cqw,16px);line-height:1.2;margin-top:3px}
+.arena-canvas .chip-pile .pile-count{font-size:10px}
+@media(max-width:800px) and (min-height:501px){
+ .arena-canvas .chip-pile{width:34px;margin-left:-4px}
+ .arena-canvas .center .chips .chip-pile{width:37px}
+ .arena-canvas .wager-number{font-size:12px}
+}
+@media(max-height:500px){
+ .arena-canvas .chip-pile{width:31px;margin-left:-4px}
+ .arena-canvas .center .chips .chip-pile{width:33px}
+ .arena-canvas .wager-number{font-size:11px;margin-top:1px}
+}
+
+/* V0.9.21: one connected wager control and lower hero baseline. */
+.arena-canvas .action-dock #slider{--bet-fill:0%;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,#d9c39a 0 var(--bet-fill),#131920 var(--bet-fill) 100%);border:1px solid #6b7378;border-radius:999px;height:10px;min-height:10px;box-shadow:inset 0 1px 3px #000b;touch-action:none}
+.arena-canvas .action-dock #slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:21px;height:21px;border-radius:50%;background:linear-gradient(145deg,#f5f6f7,#909aa4);border:1px solid #f0f2f4;box-shadow:0 2px 5px #000b}
+.arena-canvas .action-dock #slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:linear-gradient(145deg,#f5f6f7,#909aa4);border:1px solid #f0f2f4}
+.arena-canvas .action-dock .bet-presets button[aria-pressed=true]{background:linear-gradient(#77634b,#3f342b);border-color:#d8bf88;color:#fff5d9;box-shadow:inset 0 1px #fff3}
+.arena-canvas .action-dock .bet-amount{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:#171718;border:1px solid #625b53;border-radius:3px;overflow:hidden;min-width:0}
+.arena-canvas .action-dock .bet-amount #amount{border:0!important;background:transparent!important;box-shadow:none!important;width:100%;padding:4px 3px;min-width:0;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums;text-align:right;font-size:clamp(12px,1.35vw,17px)}
+.arena-canvas .action-dock .bet-amount #amount::-webkit-inner-spin-button,.arena-canvas .action-dock .bet-amount #amount::-webkit-outer-spin-button{appearance:none;-webkit-appearance:none;margin:0}
+.arena-canvas .action-dock .bet-amount small{position:static;padding:0 5px 0 3px;white-space:nowrap;font-size:8px}
+.arena-canvas .action-dock .bet-amount:has([aria-invalid=true]){border-color:#ee7f83}
+.arena-canvas .own-wager,.arena-canvas .seats-9 .own-wager{top:68%}
+@media(min-width:801px) and (min-height:501px){
+ .table-mode:not(.arena-multitable) .arena-canvas .own-wager,.table-mode:not(.arena-multitable) .arena-canvas .seats-9 .own-wager{top:68%}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .dock-sizing.betrow{grid-template-columns:minmax(0,1fr);gap:5px}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .bet-presets{grid-column:1;grid-row:1}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .bet-adjust{display:grid;grid-column:1;grid-row:2;grid-template-columns:26px minmax(0,1fr) 26px minmax(106px,27%);gap:5px;align-items:center}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .bet-adjust>*{grid-row:auto!important;grid-column:auto!important}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .bet-adjust .step-bet{display:block;min-height:28px}
+ .table-mode:not(.arena-multitable) .arena-canvas .result{bottom:calc(1.8% + 144px)}
+}
+@media(max-width:800px) and (min-height:501px){
+ .arena-canvas .own-wager,.arena-canvas .seats-9 .own-wager{top:67%}
+ .arena-canvas .action-dock .bet-adjust{grid-template-columns:27px minmax(0,1fr) 27px minmax(91px,27%)}
+ .arena-canvas .action-dock .bet-amount #amount{font-size:16px}
+ .arena-canvas .hero-time-control{top:calc(100% - 13px)}
+}
+@media(max-width:800px) and (max-height:740px) and (min-height:501px){.arena-canvas .own-wager,.arena-canvas .seats-9 .own-wager{top:63%}.arena-canvas .hero-hand{top:calc(100% + 2px)}}
+/* Landscape phones: full-screen felt with a compact bottom-right overlay, not a side panel. */
+@media(max-height:500px) and (orientation:landscape){
+ .table-mode:not(.arena-multitable) .arena-canvas{display:block;position:relative;flex:1;min-height:0;isolation:isolate;background:radial-gradient(ellipse at 48% 40%,#383435,#171b20 78%)}
+ .table-mode:not(.arena-multitable) .arena-canvas .stage{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:hidden;background:transparent}
+ .table-mode:not(.arena-multitable) .arena-canvas .rail{inset:9% 4% 13%;border-radius:46% / 45%}
+ .table-mode:not(.arena-multitable) .arena-canvas .center{left:45%;top:27%}
+ .table-mode:not(.arena-multitable) .arena-canvas .watermark{left:45%;top:53%}
+ .table-mode:not(.arena-multitable) .arena-canvas .own-wager,.table-mode:not(.arena-multitable) .arena-canvas .seats-9 .own-wager{left:45%;top:64%}
+ .table-mode:not(.arena-multitable) .arena-canvas .seat.me{width:100px}
+ .table-mode:not(.arena-multitable) .arena-canvas .seat.me .holes .pc{width:clamp(25px,8.3vh,38px)}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock.controls{position:absolute;right:max(7px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));width:37%;padding:0;z-index:15;}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .dock-main{gap:4px;max-width:none}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .bet-adjust{grid-template-columns:22px minmax(0,1fr) 22px minmax(74px,31%);gap:3px}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .actions button{min-height:36px}
+ .table-mode:not(.arena-multitable) .arena-canvas .action-dock .bet-presets button{min-height:23px}
+ .table-mode:not(.arena-multitable) .arena-canvas .result{position:absolute;bottom:116px;right:1%;width:37%;background:none;box-shadow:none;z-index:10;justify-content:center;padding:0}
+ .table-mode:not(.arena-multitable) .arena-canvas .hero-time-control{left:calc(50% - 87px);top:calc(100% - 3px)}
+ .table-mode:not(.arena-multitable) .arena-canvas .hero-hand{top:calc(100% - 1px);left:50%;font-size:9px}
+ .table-mode:not(.arena-multitable) .arena-canvas .seat.me .status{visibility:hidden}
+ .table-mode:not(.arena-multitable) .arena-canvas .arena-chat{right:5px;max-height:90%}
+}
+@media(max-height:500px) and (orientation:landscape){.table-mode:not(.arena-multitable) .arena-canvas .own-wager,.table-mode:not(.arena-multitable) .arena-canvas .seats-9 .own-wager{top:61%}}
+
+@media(max-height:500px) and (orientation:landscape){
+ .table-mode:not(.arena-multitable) .arena-canvas .wager-top{left:55%;top:25%}
+ .table-mode:not(.arena-multitable) .arena-canvas .hero-time-control{top:58%}
+ .table-mode:not(.arena-multitable) .arena-canvas .hero-hand{top:calc(100% - 1px)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .table-mode:not(.arena-multitable) .arena-canvas .hero-time-control{left:calc(50% - 106px)}
+ .table-mode:not(.arena-multitable) .arena-canvas .center{top:29%}
+}

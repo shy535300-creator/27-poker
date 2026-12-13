@@ -27,17 +27,46 @@ with sync_playwright() as pw:
   assert page.locator('.unified-time').count()==1 and page.locator('.player-avatar #clock').count()==1
   assert page.evaluate("[...document.querySelectorAll('.chip-stacks')].every(el=>[...el.querySelectorAll('.chip-pile')].reduce((a,p)=>a+Number(p.dataset.denom)*Number(p.dataset.count),0)===Number(el.dataset.chipTotal))")
   assert page.locator('.own-wager .chip-stacks').get_attribute('data-chip-total')=='60'
+  assert page.locator('.own-wager .chip-pile').first.bounding_box()['width']>=30
+  assert page.locator('.own-wager .chip-pile svg').first.bounding_box()['height']>=12
+  wager=page.locator('.own-wager').bounding_box();hole=page.locator('.seat.me .holes').bounding_box();assert abs(wager['x']+wager['width']/2-hole['x']-hole['width']/2)<2 and wager['y']+wager['height']<=hole['y']+2,(w,h,wager,hole)
   assert page.locator('.center .chips .chip-stacks').count()==0
+  assert page.locator('.pot').get_attribute('data-pot-total')=='240'
+  assert page.locator('.pot').inner_text().endswith('240')
   assert page.locator('.hero-time-control').is_visible()
   hero=page.locator('.seat.me .holes').bounding_box();timebox=page.locator('.hero-time-control').bounding_box()
   assert hero['x']+hero['width']<=timebox['x'] or timebox['x']+timebox['width']<=hero['x'] or hero['y']+hero['height']<=timebox['y'] or timebox['y']+timebox['height']<=hero['y'],(w,h,'time overlays cards',hero,timebox)
-  page.evaluate("() => {window.fetch=async()=>{throw Error('shortcut should not submit')}}")
-  page.locator('[data-maxbet]').click();assert page.locator('#amount').input_value()=='1900'
-  page.locator('[data-preset="0.5"]').click();assert page.locator('#amount').input_value()=='270'
+  page.evaluate("() => {window.sentActions=[];window.fetch=async(url,opts)=>{window.sentActions.push([url,JSON.parse(opts.body)]);return {ok:true,json:async()=>({ok:true})}}}")
+  page.locator('[data-maxbet]').click();assert page.locator('#amount').input_value()=='1900' and page.locator('#slider').input_value()=='1900' and page.locator('#raiseamt').inner_text()=='1,900' and page.locator('#raiselabel').inner_text()=='全下'
+  page.locator('[data-preset="0.5"]').click();assert page.locator('#amount').input_value()=='270' and page.locator('#slider').input_value()=='270' and page.locator('#raiseamt').inner_text()=='270'
+  page.locator('#amount').fill('640');assert page.locator('#slider').input_value()=='640' and page.locator('#raiseamt').inner_text()=='640'
+  page.locator('#slider').fill('720');assert page.locator('#amount').input_value()=='720' and page.locator('#raiseamt').inner_text()=='720'
+  page.locator('[data-betstep="1"]').click();assert page.locator('#amount').input_value()=='740' and page.locator('#slider').input_value()=='740'
+  page.locator('#amount').fill('');assert page.locator('[data-action=raise]').is_disabled()
+  page.locator('#amount').fill('360');assert page.locator('#slider').input_value()=='360' and page.locator('[data-action=raise]').is_enabled()
+  snap['revision']+=1;snap['tables'][0]['bank']=29;page.evaluate('(s)=>window.injectSnapshot(s)',snap);assert page.locator('#amount').input_value()=='360' and page.locator('#slider').input_value()=='360'
+  hero=page.locator('.seat.me').bounding_box();stage=page.locator('.stage').bounding_box();assert hero['y']+hero['height']/2>=stage['y']+stage['height']*.85
+  assert page.locator('.seat.me .holes').bounding_box()['y']+page.locator('.seat.me .holes').bounding_box()['height']<=h
+  if h<=500:assert page.locator('.stage').bounding_box()['width']>=w-2
   page.locator('#amount').fill('180');page.locator('#amount').dispatch_event('input');page.locator('#amount').blur()
-  page.screenshot(path=f'/mnt/data/27-v018-{w}x{h}.png')
+  assert page.evaluate('window.sentActions.length')==0
+  inline_assets();page.wait_for_timeout(200)
+  assert page.evaluate("[...document.querySelectorAll('.arena-game img')].every(x=>x.complete&&x.naturalWidth>0)")
+  page.screenshot(path=f'/mnt/data/27-v021-{w}x{h}.png')
+  page.locator('[data-action=raise]').click();page.wait_for_timeout(100);assert page.evaluate("window.sentActions.length===1 && window.sentActions[0][0]==='/api/action' && window.sentActions[0][1].amount===180")
+  if w>800 and h>500:
+   result=page.locator('.result').bounding_box();slider=page.locator('#slider').bounding_box();assert result['y']+result['height']<=slider['y']+1,(w,h,result,slider)
   snap['revision']+=1;snap['tables'][0]['pot']=480;snap['table']=snap['tables'][0];page.evaluate('(s)=>window.injectSnapshot(s)',snap)
   assert page.locator('.center .chips .chip-stacks').get_attribute('data-chip-total')=='240'
+  assert page.locator('.pot').get_attribute('data-pot-total')=='480'
+  # Street transition: collected pool now contains all prior wagers. No duplicate hero label.
+  settled=copy.deepcopy(snap);settled['revision']+=1;settled['tables'][0]['street']=2
+  for player in settled['tables'][0]['players']: player['bet']=0
+  settled['table']=settled['tables'][0];page.evaluate('(s)=>window.injectSnapshot(s)',settled)
+  assert page.locator('.table-wager').count()==0
+  assert page.locator('.pot').get_attribute('data-pot-total')=='480'
+  assert page.locator('.center .chips .chip-stacks').get_attribute('data-chip-total')=='480'
+  snap['revision']=settled['revision']+1;page.evaluate('(s)=>window.injectSnapshot(s)',snap)
   snap['revision']+=1;snap['tables'][0]['canRaise']=False;snap['table']=snap['tables'][0];page.evaluate('(s)=>window.injectSnapshot(s)',snap)
   assert page.locator('.dock-sizing').is_hidden() and page.locator('[data-action=raise]').count()==0
   snap['revision']+=1;snap['tables'][0]['canRaise']=True;snap['tables'][0]['pot']=240;snap['table']=snap['tables'][0];page.evaluate('(s)=>window.injectSnapshot(s)',snap)
@@ -48,9 +77,9 @@ with sync_playwright() as pw:
    page.locator('.mobile-table-menu').click();assert page.locator('.arena-menu').is_visible()
    assert page.locator('.arena-menu [data-unit=bb]').is_visible()
    assert page.locator('.arena-menu [data-leave]').is_visible()
-   if w==390:page.screenshot(path='/mnt/data/27-v018-mobile-menu.png')
+   if w==390:page.screenshot(path='/mnt/data/27-v021-mobile-menu.png')
    page.locator('.arena-pref-details summary').click();assert page.locator('#table-prefs').is_visible()
-   assert page.locator('#table-prefs [name=presets]').input_value()=='33,50,75,100'
+   assert page.locator('#table-prefs [name=presets]').input_value()=='33,50,75,100,150'
    page.locator('#table-prefs [name=presets]').fill('25,50,100');page.locator('#table-prefs [name=wheel]').select_option('on')
    page.locator('#table-prefs [name=hotkeys]').select_option('on');page.locator('#table-prefs [name=autoTopup]').fill('0')
    page.evaluate("window.fetch=async()=>({ok:true,json:async()=>({ok:true})})")
@@ -66,7 +95,7 @@ with sync_playwright() as pw:
   box=page.locator('.hud-card').bounding_box();assert box['x']>=0 and box['y']>=0 and box['x']+box['width']<=w+1 and box['y']+box['height']<=h+1,(w,h,box)
   page.locator('#hud-note-input').fill('private draft');snap['revision']+=1;snap['tables'][0]['pot']+=20;snap['table']=snap['tables'][0];page.evaluate('(s)=>window.injectSnapshot(s)',snap);assert page.locator('#hud-note-input').input_value()=='private draft'
   inline_assets();page.wait_for_timeout(350)
-  if w in (390,1440):page.screenshot(path=f'/mnt/data/27-v018-hud-{w}x{h}.png')
+  if w in (390,1440):page.screenshot(path=f'/mnt/data/27-v021-hud-{w}x{h}.png')
   page.locator('.hud-top [data-hud-close]').click();assert page.locator('.hud-card').count()==0
   assert not errors,errors
   page.close();print(f'PASS {w}x{h}: tap avatar, 4 HUD metrics, bounded panel, preserved note draft, close')

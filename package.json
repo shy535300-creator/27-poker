@@ -1,6 +1,6 @@
 {
   "name": "27-poker",
-  "version": "0.9.18",
+  "version": "0.9.21",
   "private": true,
   "scripts": {
     "start": "node server.js",
